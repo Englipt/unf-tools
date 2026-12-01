@@ -1,0 +1,25 @@
+# Test and service 1C databases
+*.dt
+devbase/
+devbase-build/
+
+# Full configuration exports and temporary directories
+unf_test_config/
+config_dump/
+console_dump/
+sample_dump/
+hbk_extract/
+**/.audit-index/
+
+# Logs, error reports, and temporary files
+*.log
+*.zip
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
+
+# Local IDE settings
+.idea/
+.vscode/
+*.user

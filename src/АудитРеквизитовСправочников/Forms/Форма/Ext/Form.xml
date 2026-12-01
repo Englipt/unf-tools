@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Аудит реквизитов справочников</v8:content></v8:item></Title>
+	<AutoTitle>false</AutoTitle>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events><Event name="OnCreateAtServer">ПриСозданииНаСервере</Event></Events>
+	<ChildItems>
+		<UsualGroup name="Настройки" id="1">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Параметры аудита</v8:content></v8:item></Title>
+			<Group>Vertical</Group><Representation>WeakSeparation</Representation><ShowTitle>true</ShowTitle>
+			<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<UsualGroup name="НастройкиДанных" id="3">
+					<Group>Horizontal</Group><ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="НастройкиДанныхРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<InputField name="Справочник" id="5"><DataPath>Справочник</DataPath><DropListButton>true</DropListButton><ChoiceListButton>true</ChoiceListButton><Width>35</Width><ContextMenu name="СправочникКонтекстноеМеню" id="6"/><ExtendedTooltip name="СправочникРасширеннаяПодсказка" id="7"/></InputField>
+						<CheckBoxField name="ВсеСправочники" id="8"><DataPath>ВсеСправочники</DataPath><TitleLocation>Right</TitleLocation><CheckBoxType>Auto</CheckBoxType><ContextMenu name="ВсеСправочникиКонтекстноеМеню" id="9"/><ExtendedTooltip name="ВсеСправочникиРасширеннаяПодсказка" id="10"/></CheckBoxField>
+						<Button name="ФормаВыполнитьАудит" id="11"><Type>UsualButton</Type><DefaultButton>true</DefaultButton><CommandName>Form.Command.ВыполнитьАудит</CommandName><ExtendedTooltip name="ФормаВыполнитьАудитРасширеннаяПодсказка" id="12"/></Button>
+						<Button name="ФормаПоказатьМеста" id="13"><Type>UsualButton</Type><CommandName>Form.Command.ПоказатьМеста</CommandName><ExtendedTooltip name="ФормаПоказатьМестаРасширеннаяПодсказка" id="14"/></Button>
+						<Button name="ФормаЭкспортВExcel" id="15"><Type>UsualButton</Type><CommandName>Form.Command.ЭкспортВExcel</CommandName><ExtendedTooltip name="ФормаЭкспортВExcelРасширеннаяПодсказка" id="16"/></Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="НастройкиИсходников" id="17">
+					<Group>Horizontal</Group><ShowTitle>false</ShowTitle>
+					<ExtendedTooltip name="НастройкиИсходниковРасширеннаяПодсказка" id="18"/>
+					<ChildItems>
+						<CheckBoxField name="АнализироватьИсходники" id="19"><DataPath>АнализироватьИсходники</DataPath><TitleLocation>Right</TitleLocation><CheckBoxType>Auto</CheckBoxType><ContextMenu name="АнализироватьИсходникиКонтекстноеМеню" id="20"/><ExtendedTooltip name="АнализироватьИсходникиРасширеннаяПодсказка" id="21"/></CheckBoxField>
+						<InputField name="ПутьКИсходникам" id="22"><DataPath>ПутьКИсходникам</DataPath><Width>75</Width><ContextMenu name="ПутьКИсходникамКонтекстноеМеню" id="23"/><ExtendedTooltip name="ПутьКИсходникамРасширеннаяПодсказка" id="24"/></InputField>
+						<Button name="ФормаВыбратьКаталог" id="25"><Type>UsualButton</Type><CommandName>Form.Command.ВыбратьКаталог</CommandName><ExtendedTooltip name="ФормаВыбратьКаталогРасширеннаяПодсказка" id="26"/></Button>
+						<Button name="ФормаОбновитьИндекс" id="101"><Type>UsualButton</Type><CommandName>Form.Command.ОбновитьИндекс</CommandName><ExtendedTooltip name="ФормаОбновитьИндексРасширеннаяПодсказка" id="102"/></Button>
+						<Button name="ФормаПерестроитьИндекс" id="103"><Type>UsualButton</Type><CommandName>Form.Command.ПерестроитьИндекс</CommandName><ExtendedTooltip name="ФормаПерестроитьИндексРасширеннаяПодсказка" id="104"/></Button>
+						<Button name="ФормаОтменитьИндексирование" id="105"><Type>UsualButton</Type><CommandName>Form.Command.ОтменитьИндексирование</CommandName><ExtendedTooltip name="ФормаОтменитьИндексированиеРасширеннаяПодсказка" id="106"/></Button>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Состояние" id="27"><DataPath>Состояние</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="СостояниеКонтекстноеМеню" id="28"/><ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="29"/></InputField>
+		<Table name="Результаты" id="30">
+			<Representation>List</Representation><DataPath>Результаты</DataPath><RowFilter xsi:nil="true"/><Height>13</Height><VerticalStretch>true</VerticalStretch>
+			<ContextMenu name="РезультатыКонтекстноеМеню" id="31"/><AutoCommandBar name="РезультатыКоманднаяПанель" id="32"/><ExtendedTooltip name="РезультатыРасширеннаяПодсказка" id="33"/>
+			<Events><Event name="Selection">РезультатыВыбор</Event></Events>
+			<ChildItems>
+				<InputField name="РезультатыСправочник" id="34"><DataPath>Результаты.Справочник</DataPath><ReadOnly>true</ReadOnly><Width>25</Width><ContextMenu name="РезультатыСправочникКонтекстноеМеню" id="35"/><ExtendedTooltip name="РезультатыСправочникРасширеннаяПодсказка" id="36"/></InputField>
+				<InputField name="РезультатыРеквизит" id="37"><DataPath>Результаты.Реквизит</DataPath><ReadOnly>true</ReadOnly><Width>28</Width><ContextMenu name="РезультатыРеквизитКонтекстноеМеню" id="38"/><ExtendedTooltip name="РезультатыРеквизитРасширеннаяПодсказка" id="39"/></InputField>
+				<InputField name="РезультатыТип" id="40"><DataPath>Результаты.Тип</DataPath><ReadOnly>true</ReadOnly><Width>30</Width><ContextMenu name="РезультатыТипКонтекстноеМеню" id="41"/><ExtendedTooltip name="РезультатыТипРасширеннаяПодсказка" id="42"/></InputField>
+				<InputField name="РезультатыВсего" id="43"><DataPath>Результаты.Всего</DataPath><ReadOnly>true</ReadOnly><Width>11</Width><ContextMenu name="РезультатыВсегоКонтекстноеМеню" id="44"/><ExtendedTooltip name="РезультатыВсегоРасширеннаяПодсказка" id="45"/></InputField>
+				<InputField name="РезультатыЗаполнено" id="46"><DataPath>Результаты.Заполнено</DataPath><ReadOnly>true</ReadOnly><Width>11</Width><ContextMenu name="РезультатыЗаполненоКонтекстноеМеню" id="47"/><ExtendedTooltip name="РезультатыЗаполненоРасширеннаяПодсказка" id="48"/></InputField>
+				<InputField name="РезультатыПроцент" id="49"><DataPath>Результаты.Процент</DataPath><ReadOnly>true</ReadOnly><Width>10</Width><ContextMenu name="РезультатыПроцентКонтекстноеМеню" id="50"/><ExtendedTooltip name="РезультатыПроцентРасширеннаяПодсказка" id="51"/></InputField>
+				<InputField name="РезультатыКод" id="52"><DataPath>Результаты.Код</DataPath><ReadOnly>true</ReadOnly><Width>9</Width><ContextMenu name="РезультатыКодКонтекстноеМеню" id="53"/><ExtendedTooltip name="РезультатыКодРасширеннаяПодсказка" id="54"/></InputField>
+				<InputField name="РезультатыЗапросы" id="55"><DataPath>Результаты.Запросы</DataPath><ReadOnly>true</ReadOnly><Width>9</Width><ContextMenu name="РезультатыЗапросыКонтекстноеМеню" id="56"/><ExtendedTooltip name="РезультатыЗапросыРасширеннаяПодсказка" id="57"/></InputField>
+				<InputField name="РезультатыФормы" id="58"><DataPath>Результаты.Формы</DataPath><ReadOnly>true</ReadOnly><Width>8</Width><ContextMenu name="РезультатыФормыКонтекстноеМеню" id="59"/><ExtendedTooltip name="РезультатыФормыРасширеннаяПодсказка" id="60"/></InputField>
+				<InputField name="РезультатыОтчеты" id="61"><DataPath>Результаты.Отчеты</DataPath><ReadOnly>true</ReadOnly><Width>8</Width><ContextMenu name="РезультатыОтчетыКонтекстноеМеню" id="62"/><ExtendedTooltip name="РезультатыОтчетыРасширеннаяПодсказка" id="63"/></InputField>
+				<InputField name="РезультатыДокументы" id="64"><DataPath>Результаты.Документы</DataPath><ReadOnly>true</ReadOnly><Width>10</Width><ContextMenu name="РезультатыДокументыКонтекстноеМеню" id="65"/><ExtendedTooltip name="РезультатыДокументыРасширеннаяПодсказка" id="66"/></InputField>
+				<InputField name="РезультатыОбмены" id="67"><DataPath>Результаты.Обмены</DataPath><ReadOnly>true</ReadOnly><Width>8</Width><ContextMenu name="РезультатыОбменыКонтекстноеМеню" id="68"/><ExtendedTooltip name="РезультатыОбменыРасширеннаяПодсказка" id="69"/></InputField>
+				<InputField name="РезультатыВсегоИспользований" id="70"><DataPath>Результаты.ВсегоИспользований</DataPath><ReadOnly>true</ReadOnly><Width>12</Width><ContextMenu name="РезультатыВсегоИспользованийКонтекстноеМеню" id="71"/><ExtendedTooltip name="РезультатыВсегоИспользованийРасширеннаяПодсказка" id="72"/></InputField>
+				<InputField name="РезультатыРекомендация" id="73"><DataPath>Результаты.Рекомендация</DataPath><ReadOnly>true</ReadOnly><Width>35</Width><ContextMenu name="РезультатыРекомендацияКонтекстноеМеню" id="74"/><ExtendedTooltip name="РезультатыРекомендацияРасширеннаяПодсказка" id="75"/></InputField>
+				<InputField name="РезультатыОшибка" id="76"><DataPath>Результаты.Ошибка</DataPath><ReadOnly>true</ReadOnly><Width>35</Width><ContextMenu name="РезультатыОшибкаКонтекстноеМеню" id="77"/><ExtendedTooltip name="РезультатыОшибкаРасширеннаяПодсказка" id="78"/></InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="СостояниеДеталей" id="79"><DataPath>СостояниеДеталей</DataPath><ReadOnly>true</ReadOnly><ContextMenu name="СостояниеДеталейКонтекстноеМеню" id="80"/><ExtendedTooltip name="СостояниеДеталейРасширеннаяПодсказка" id="81"/></InputField>
+		<Table name="Детали" id="82">
+			<Representation>List</Representation><DataPath>Детали</DataPath><RowFilter xsi:nil="true"/><Height>8</Height><VerticalStretch>true</VerticalStretch>
+			<ContextMenu name="ДеталиКонтекстноеМеню" id="83"/><AutoCommandBar name="ДеталиКоманднаяПанель" id="84"/><ExtendedTooltip name="ДеталиРасширеннаяПодсказка" id="85"/>
+			<ChildItems>
+				<InputField name="ДеталиКатегория" id="86"><DataPath>Детали.Категория</DataPath><ReadOnly>true</ReadOnly><Width>15</Width><ContextMenu name="ДеталиКатегорияКонтекстноеМеню" id="87"/><ExtendedTooltip name="ДеталиКатегорияРасширеннаяПодсказка" id="88"/></InputField>
+				<InputField name="ДеталиОбъект" id="89"><DataPath>Детали.Объект</DataPath><ReadOnly>true</ReadOnly><Width>35</Width><ContextMenu name="ДеталиОбъектКонтекстноеМеню" id="90"/><ExtendedTooltip name="ДеталиОбъектРасширеннаяПодсказка" id="91"/></InputField>
+				<InputField name="ДеталиФайл" id="92"><DataPath>Детали.Файл</DataPath><ReadOnly>true</ReadOnly><Width>55</Width><ContextMenu name="ДеталиФайлКонтекстноеМеню" id="93"/><ExtendedTooltip name="ДеталиФайлРасширеннаяПодсказка" id="94"/></InputField>
+				<InputField name="ДеталиСтрока" id="95"><DataPath>Детали.Строка</DataPath><ReadOnly>true</ReadOnly><Width>9</Width><ContextMenu name="ДеталиСтрокаКонтекстноеМеню" id="96"/><ExtendedTooltip name="ДеталиСтрокаРасширеннаяПодсказка" id="97"/></InputField>
+				<InputField name="ДеталиФрагмент" id="98"><DataPath>Детали.Фрагмент</DataPath><ReadOnly>true</ReadOnly><Width>80</Width><ContextMenu name="ДеталиФрагментКонтекстноеМеню" id="99"/><ExtendedTooltip name="ДеталиФрагментРасширеннаяПодсказка" id="100"/></InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1"><Type><v8:Type>cfg:ExternalDataProcessorObject.АудитРеквизитовСправочников</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute>
+		<Attribute name="Справочник" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Справочник</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>100</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="ВсеСправочники" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Все справочники (статистика данных)</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="АнализироватьИсходники" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Искать в исходниках</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ПутьКИсходникам" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Каталог выгрузки конфигурации</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="Состояние" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Состояние</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="СостояниеДеталей" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найденные места</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="Результаты" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Результаты аудита</v8:content></v8:item></Title><Type><v8:Type>v8:ValueTable</v8:Type></Type><Columns>
+			<Column name="Справочник" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Справочник</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Реквизит" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Реквизит</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Тип" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Тип</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Всего" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Всего элементов</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Заполнено" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заполнено</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>15</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Процент" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заполнено, %</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>7</v8:Digits><v8:FractionDigits>2</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Код" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Код</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Запросы" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Запросы</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Формы" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Формы</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Отчеты" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отчеты</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Документы" id="11"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Документы</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Обмены" id="12"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Обмены</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="ВсегоИспользований" id="13"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Мест использования</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="ИсходникиПроверены" id="14"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Исходники проверены</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Column>
+			<Column name="Рекомендация" id="15"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Рекомендация</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Ошибка" id="16"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Ошибка проверки данных</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+		</Columns></Attribute>
+		<Attribute name="ВсеИспользования" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Все найденные места</v8:content></v8:item></Title><Type><v8:Type>v8:ValueTable</v8:Type></Type><Columns>
+			<Column name="Справочник" id="1"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Реквизит" id="2"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Категория" id="3"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Объект" id="4"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Файл" id="5"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Строка" id="6"><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Фрагмент" id="7"><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+		</Columns></Attribute>
+		<Attribute name="Детали" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Места использования выбранного реквизита</v8:content></v8:item></Title><Type><v8:Type>v8:ValueTable</v8:Type></Type><Columns>
+			<Column name="Категория" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Категория</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Объект" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Объект конфигурации</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Файл" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Файл</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			<Column name="Строка" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Строка</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>10</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+			<Column name="Фрагмент" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Фрагмент</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+		</Columns></Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыполнитьАудит" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выполнить аудит</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Собрать статистику заполненности и проверить исходники</v8:content></v8:item></ToolTip><Action>ВыполнитьАудит</Action></Command>
+		<Command name="ВыбратьКаталог" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать папку…</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Выбрать папку выгрузки конфигурации</v8:content></v8:item></ToolTip><Action>ВыбратьКаталог</Action></Command>
+		<Command name="ПоказатьМеста" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Показать места</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Показать найденные места использования выбранного реквизита</v8:content></v8:item></ToolTip><Action>ПоказатьМеста</Action></Command>
+		<Command name="ЭкспортВExcel" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>В Excel</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Выгрузить сводную таблицу аудита в XLSX</v8:content></v8:item></ToolTip><Action>ЭкспортВExcel</Action></Command>
+		<Command name="ОбновитьИндекс" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Обновить индекс</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить изменения и при необходимости обновить индекс исходников</v8:content></v8:item></ToolTip><Action>ОбновитьИндекс</Action></Command>
+		<Command name="ПерестроитьИндекс" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Перестроить полностью</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Заново проиндексировать всю выгрузку конфигурации</v8:content></v8:item></ToolTip><Action>ПерестроитьИндекс</Action></Command>
+		<Command name="ОтменитьИндексирование" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отменить</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Запросить остановку текущего индексирования</v8:content></v8:item></ToolTip><Action>ОтменитьИндексирование</Action></Command>
+	</Commands>
+</Form>

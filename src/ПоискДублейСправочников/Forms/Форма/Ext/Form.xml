@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поиск дублей в справочниках</v8:content></v8:item></Title>
+	<AutoTitle>false</AutoTitle>
+	<VerticalScroll>useIfNecessary</VerticalScroll>
+	<AutoSaveDataInSettings>Use</AutoSaveDataInSettings>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events><Event name="OnCreateAtServer">ПриСозданииНаСервере</Event></Events>
+	<ChildItems>
+		<UsualGroup name="Настройки" id="1">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Настройки поиска</v8:content></v8:item></Title>
+			<Group>Horizontal</Group>
+			<Representation>WeakSeparation</Representation>
+			<ShowTitle>true</ShowTitle>
+			<ExtendedTooltip name="НастройкиРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<InputField name="Справочник" id="3">
+					<DataPath>Справочник</DataPath>
+					<DropListButton>true</DropListButton>
+					<ChoiceListButton>true</ChoiceListButton>
+					<ContextMenu name="СправочникКонтекстноеМеню" id="4"/>
+					<ExtendedTooltip name="СправочникРасширеннаяПодсказка" id="5"/>
+				</InputField>
+				<CheckBoxField name="ИгнорироватьПробелы" id="6">
+					<DataPath>ИгнорироватьПробелы</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИгнорироватьПробелыКонтекстноеМеню" id="7"/>
+					<ExtendedTooltip name="ИгнорироватьПробелыРасширеннаяПодсказка" id="8"/>
+				</CheckBoxField>
+				<CheckBoxField name="ИгнорироватьЗнаки" id="9">
+					<DataPath>ИгнорироватьЗнаки</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИгнорироватьЗнакиКонтекстноеМеню" id="10"/>
+					<ExtendedTooltip name="ИгнорироватьЗнакиРасширеннаяПодсказка" id="11"/>
+				</CheckBoxField>
+				<CheckBoxField name="УчитыватьКод" id="12">
+					<DataPath>УчитыватьКод</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="УчитыватьКодКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="УчитыватьКодРасширеннаяПодсказка" id="14"/>
+				</CheckBoxField>
+				<CheckBoxField name="ВключатьПомеченные" id="15">
+					<DataPath>ВключатьПомеченные</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ВключатьПомеченныеКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="ВключатьПомеченныеРасширеннаяПодсказка" id="17"/>
+				</CheckBoxField>
+				<CheckBoxField name="ИскатьПоНазваниюПрепарата" id="76">
+					<DataPath>ИскатьПоНазваниюПрепарата</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИскатьПоНазваниюПрепаратаКонтекстноеМеню" id="77"/>
+					<ExtendedTooltip name="ИскатьПоНазваниюПрепаратаРасширеннаяПодсказка" id="78"/>
+				</CheckBoxField>
+				<Button name="ФормаНайтиДубли" id="18">
+					<Type>UsualButton</Type><DefaultButton>true</DefaultButton>
+					<CommandName>Form.Command.НайтиДубли</CommandName>
+					<ExtendedTooltip name="ФормаНайтиДублиРасширеннаяПодсказка" id="19"/>
+				</Button>
+				<Button name="ФормаОткрытьКарточку" id="20">
+					<Type>UsualButton</Type><CommandName>Form.Command.ОткрытьКарточку</CommandName>
+					<ExtendedTooltip name="ФормаОткрытьКарточкуРасширеннаяПодсказка" id="21"/>
+				</Button>
+				<Button name="ФормаПоказатьСведения" id="47">
+					<Type>UsualButton</Type><CommandName>Form.Command.ПоказатьСведения</CommandName>
+					<ExtendedTooltip name="ФормаПоказатьСведенияРасширеннаяПодсказка" id="48"/>
+				</Button>
+				<Button name="ФормаСравнитьДубли" id="68">
+					<Type>UsualButton</Type><CommandName>Form.Command.СравнитьДубли</CommandName>
+					<ExtendedTooltip name="ФормаСравнитьДублиРасширеннаяПодсказка" id="69"/>
+				</Button>
+				<Button name="ФормаГдеИспользуется" id="79">
+					<Type>UsualButton</Type><CommandName>Form.Command.ГдеИспользуется</CommandName>
+					<ExtendedTooltip name="ФормаГдеИспользуетсяРасширеннаяПодсказка" id="80"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="Состояние" id="22">
+			<DataPath>Состояние</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="СостояниеКонтекстноеМеню" id="23"/>
+			<ExtendedTooltip name="СостояниеРасширеннаяПодсказка" id="24"/>
+		</InputField>
+		<UsualGroup name="РабочаяОбласть" id="90">
+			<Group>Vertical</Group><ShowTitle>false</ShowTitle><VerticalStretch>true</VerticalStretch>
+			<ExtendedTooltip name="РабочаяОбластьРасширеннаяПодсказка" id="91"/>
+			<ChildItems>
+		<UsualGroup name="КомандыРезультатов" id="92">
+			<Group>Horizontal</Group><Representation>WeakSeparation</Representation><ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="КомандыРезультатовРасширеннаяПодсказка" id="93"/>
+			<ChildItems>
+				<Button name="ФормаПечатьРезультатов" id="94">
+					<Type>UsualButton</Type><CommandName>Form.Command.ПечатьРезультатов</CommandName>
+					<ExtendedTooltip name="ФормаПечатьРезультатовРасширеннаяПодсказка" id="95"/>
+				</Button>
+				<Button name="ФормаЭкспортРезультатовВExcel" id="96">
+					<Type>UsualButton</Type><CommandName>Form.Command.ЭкспортРезультатовВExcel</CommandName>
+					<ExtendedTooltip name="ФормаЭкспортРезультатовВExcelРасширеннаяПодсказка" id="97"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Результаты" id="25">
+			<Representation>List</Representation><DataPath>Результаты</DataPath><RowFilter xsi:nil="true"/><Height>8</Height><VerticalStretch>true</VerticalStretch>
+			<ContextMenu name="РезультатыКонтекстноеМеню" id="26"/>
+			<AutoCommandBar name="РезультатыКоманднаяПанель" id="27"/>
+			<ExtendedTooltip name="РезультатыРасширеннаяПодсказка" id="28"/>
+			<Events><Event name="Selection">РезультатыВыбор</Event><Event name="OnCurrentRowChange">РезультатыПриАктивизацииСтроки</Event></Events>
+			<ChildItems>
+				<InputField name="РезультатыНомерГруппы" id="29"><DataPath>Результаты.НомерГруппы</DataPath><ReadOnly>true</ReadOnly><Width>8</Width><ContextMenu name="РезультатыНомерГруппыКонтекстноеМеню" id="30"/><ExtendedTooltip name="РезультатыНомерГруппыРасширеннаяПодсказка" id="31"/></InputField>
+				<InputField name="РезультатыНаименование" id="32"><DataPath>Результаты.Наименование</DataPath><ReadOnly>true</ReadOnly><Width>40</Width><ContextMenu name="РезультатыНаименованиеКонтекстноеМеню" id="33"/><ExtendedTooltip name="РезультатыНаименованиеРасширеннаяПодсказка" id="34"/></InputField>
+				<InputField name="РезультатыКод" id="35"><DataPath>Результаты.Код</DataPath><ReadOnly>true</ReadOnly><Width>15</Width><ContextMenu name="РезультатыКодКонтекстноеМеню" id="36"/><ExtendedTooltip name="РезультатыКодРасширеннаяПодсказка" id="37"/></InputField>
+				<InputField name="РезультатыСсылка" id="38"><DataPath>Результаты.Ссылка</DataPath><ReadOnly>true</ReadOnly><Width>35</Width><ContextMenu name="РезультатыСсылкаКонтекстноеМеню" id="39"/><ExtendedTooltip name="РезультатыСсылкаРасширеннаяПодсказка" id="40"/></InputField>
+				<CheckBoxField name="РезультатыПометкаУдаления" id="41"><DataPath>Результаты.ПометкаУдаления</DataPath><ReadOnly>true</ReadOnly><CheckBoxType>Auto</CheckBoxType><ContextMenu name="РезультатыПометкаУдаленияКонтекстноеМеню" id="42"/><ExtendedTooltip name="РезультатыПометкаУдаленияРасширеннаяПодсказка" id="43"/></CheckBoxField>
+				<InputField name="РезультатыКлючСравнения" id="44"><DataPath>Результаты.КлючСравнения</DataPath><ReadOnly>true</ReadOnly><Width>30</Width><ContextMenu name="РезультатыКлючСравненияКонтекстноеМеню" id="45"/><ExtendedTooltip name="РезультатыКлючСравненияРасширеннаяПодсказка" id="46"/></InputField>
+			</ChildItems>
+		</Table>
+		<InputField name="СостояниеДеталей" id="49">
+			<DataPath>СостояниеДеталей</DataPath><ReadOnly>true</ReadOnly>
+			<ContextMenu name="СостояниеДеталейКонтекстноеМеню" id="50"/><ExtendedTooltip name="СостояниеДеталейРасширеннаяПодсказка" id="51"/>
+		</InputField>
+		<UsualGroup name="КомандыСравнения" id="88">
+			<Group>Horizontal</Group><Representation>WeakSeparation</Representation><ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="КомандыСравненияРасширеннаяПодсказка" id="89"/>
+			<ChildItems>
+				<Button name="ФормаПечатьСравнения" id="84">
+					<Type>UsualButton</Type><CommandName>Form.Command.ПечатьСравнения</CommandName>
+					<ExtendedTooltip name="ФормаПечатьСравненияРасширеннаяПодсказка" id="85"/>
+				</Button>
+				<Button name="ФормаЭкспортСравненияВExcel" id="86">
+					<Type>UsualButton</Type><CommandName>Form.Command.ЭкспортСравненияВExcel</CommandName>
+					<ExtendedTooltip name="ФормаЭкспортСравненияВExcelРасширеннаяПодсказка" id="87"/>
+				</Button>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Детали" id="52">
+			<Representation>List</Representation><DataPath>Детали</DataPath><RowFilter xsi:nil="true"/><Height>8</Height><VerticalStretch>true</VerticalStretch>
+			<ContextMenu name="ДеталиКонтекстноеМеню" id="53"/><AutoCommandBar name="ДеталиКоманднаяПанель" id="54"/><ExtendedTooltip name="ДеталиРасширеннаяПодсказка" id="55"/>
+			<Events><Event name="Selection">ДеталиВыбор</Event></Events>
+			<ChildItems>
+				<InputField name="ДеталиРаздел" id="56"><DataPath>Детали.Раздел</DataPath><ReadOnly>true</ReadOnly><Width>24</Width><ContextMenu name="ДеталиРазделКонтекстноеМеню" id="57"/><ExtendedTooltip name="ДеталиРазделРасширеннаяПодсказка" id="58"/></InputField>
+				<InputField name="ДеталиИсточник" id="59"><DataPath>Детали.Источник</DataPath><ReadOnly>true</ReadOnly><Width>18</Width><ContextMenu name="ДеталиИсточникКонтекстноеМеню" id="60"/><ExtendedTooltip name="ДеталиИсточникРасширеннаяПодсказка" id="61"/></InputField>
+				<InputField name="ДеталиПоле" id="62"><DataPath>Детали.Поле</DataPath><ReadOnly>true</ReadOnly><Width>28</Width><ContextMenu name="ДеталиПолеКонтекстноеМеню" id="63"/><ExtendedTooltip name="ДеталиПолеРасширеннаяПодсказка" id="64"/></InputField>
+				<InputField name="ДеталиЗначение" id="65"><DataPath>Детали.Значение</DataPath><ReadOnly>true</ReadOnly><Width>45</Width><ContextMenu name="ДеталиЗначениеКонтекстноеМеню" id="66"/><ExtendedTooltip name="ДеталиЗначениеРасширеннаяПодсказка" id="67"/></InputField>
+				<InputField name="ДеталиЗначениеВторого" id="70"><DataPath>Детали.ЗначениеВторого</DataPath><ReadOnly>true</ReadOnly><Width>45</Width><ContextMenu name="ДеталиЗначениеВторогоКонтекстноеМеню" id="71"/><ExtendedTooltip name="ДеталиЗначениеВторогоРасширеннаяПодсказка" id="72"/></InputField>
+				<InputField name="ДеталиРезультатСравнения" id="73"><DataPath>Детали.РезультатСравнения</DataPath><ReadOnly>true</ReadOnly><Width>18</Width><ContextMenu name="ДеталиРезультатСравненияКонтекстноеМеню" id="74"/><ExtendedTooltip name="ДеталиРезультатСравненияРасширеннаяПодсказка" id="75"/></InputField>
+				<InputField name="ДеталиСсылкаОбъекта" id="81"><DataPath>Детали.СсылкаОбъекта</DataPath><ReadOnly>true</ReadOnly><Width>35</Width><ContextMenu name="ДеталиСсылкаОбъектаКонтекстноеМеню" id="82"/><ExtendedTooltip name="ДеталиСсылкаОбъектаРасширеннаяПодсказка" id="83"/></InputField>
+			</ChildItems>
+		</Table>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1"><Type><v8:Type>cfg:ExternalDataProcessorObject.ПоискДублейСправочников</v8:Type></Type><MainAttribute>true</MainAttribute></Attribute>
+		<Attribute name="Справочник" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Справочник</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>100</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="ИгнорироватьПробелы" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Игнорировать пробелы</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ИгнорироватьЗнаки" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Игнорировать знаки</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="УчитыватьКод" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Учитывать код</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ВключатьПомеченные" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Включать помеченные</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="ИскатьПоНазваниюПрепарата" id="12"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Искать по названию препарата</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Attribute>
+		<Attribute name="Состояние" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Состояние</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="Результаты" id="8">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Кандидаты в дубли</v8:content></v8:item></Title>
+			<Type><v8:Type>v8:ValueTable</v8:Type></Type>
+			<Columns>
+				<Column name="НомерГруппы" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Группа</v8:content></v8:item></Title><Type><v8:Type>xs:decimal</v8:Type><v8:NumberQualifiers><v8:Digits>6</v8:Digits><v8:FractionDigits>0</v8:FractionDigits><v8:AllowedSign>Nonnegative</v8:AllowedSign></v8:NumberQualifiers></Type></Column>
+				<Column name="Наименование" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Наименование</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="Код" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Код</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="Ссылка" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Ссылка</v8:content></v8:item></Title><Type/></Column>
+				<Column name="ПометкаУдаления" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Удален</v8:content></v8:item></Title><Type><v8:Type>xs:boolean</v8:Type></Type></Column>
+				<Column name="КлючСравнения" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Ключ сравнения</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТекущаяСсылка" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Текущая ссылка</v8:content></v8:item></Title><Type/></Attribute>
+		<Attribute name="СостояниеДеталей" id="10"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сведения по выбранному кандидату</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Attribute>
+		<Attribute name="Детали" id="11">
+			<Title><v8:item><v8:lang>ru</v8:lang><v8:content>Реквизиты и связанные данные</v8:content></v8:item></Title><Type><v8:Type>v8:ValueTable</v8:Type></Type>
+			<Columns>
+				<Column name="Раздел" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Раздел</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="Источник" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Источник</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="Поле" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Поле</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="Значение" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Первый кандидат</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="ЗначениеВторого" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Второй кандидат</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="РезультатСравнения" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнение</v8:content></v8:item></Title><Type><v8:Type>xs:string</v8:Type><v8:StringQualifiers><v8:Length>0</v8:Length><v8:AllowedLength>Variable</v8:AllowedLength></v8:StringQualifiers></Type></Column>
+				<Column name="СсылкаОбъекта" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Объект</v8:content></v8:item></Title><Type/></Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="НайтиДубли" id="1"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Найти дубли</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Найти потенциальные дубли</v8:content></v8:item></ToolTip><Action>НайтиДубли</Action></Command>
+		<Command name="ОткрытьКарточку" id="2"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Открыть карточку</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Открыть выбранный элемент</v8:content></v8:item></ToolTip><Action>ОткрытьКарточку</Action></Command>
+		<Command name="ПоказатьСведения" id="3"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Показать сведения</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Показать реквизиты и связанные данные</v8:content></v8:item></ToolTip><Action>ПоказатьСведения</Action></Command>
+		<Command name="СравнитьДубли" id="4"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнить дубли</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сравнить выбранный элемент с другим кандидатом из той же группы</v8:content></v8:item></ToolTip><Action>СравнитьДубли</Action></Command>
+		<Command name="ГдеИспользуется" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Где используется</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Найти документы, содержащие ссылку на выбранный объект</v8:content></v8:item></ToolTip><Action>ГдеИспользуется</Action></Command>
+		<Command name="ПечатьСравнения" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Печать сравнения</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Открыть печатную форму текущего сравнения</v8:content></v8:item></ToolTip><Action>ПечатьСравнения</Action></Command>
+		<Command name="ЭкспортСравненияВExcel" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>В Excel</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить текущее сравнение в формате Excel</v8:content></v8:item></ToolTip><Action>ЭкспортСравненияВExcel</Action></Command>
+		<Command name="ПечатьРезультатов" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Печать списка</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Открыть печатную форму найденных кандидатов</v8:content></v8:item></ToolTip><Action>ПечатьРезультатов</Action></Command>
+		<Command name="ЭкспортРезультатовВExcel" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>В Excel</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сохранить список найденных кандидатов в формате Excel</v8:content></v8:item></ToolTip><Action>ЭкспортРезультатовВExcel</Action></Command>
+	</Commands>
+</Form>
