@@ -45,6 +45,11 @@ function Write-Status {
 }
 
 function Find-Ripgrep {
+    $bundledRg = Join-Path $PSScriptRoot "rg.exe"
+    if (Test-Path -LiteralPath $bundledRg -PathType Leaf) {
+        return (Get-Item -LiteralPath $bundledRg).FullName
+    }
+
     $command = Get-Command rg.exe -ErrorAction SilentlyContinue
     if ($command) { return $command.Source }
 
@@ -54,7 +59,7 @@ function Find-Ripgrep {
             Sort-Object LastWriteTime -Descending | Select-Object -First 1
         if ($candidate) { return $candidate.FullName }
     }
-    throw "Не найден rg.exe. Он устанавливается вместе с Codex и нужен для быстрого индексирования."
+    throw "Не найден rg.exe. Поместите rg.exe рядом с source-index.ps1."
 }
 
 function Get-SourceSignature {

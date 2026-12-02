@@ -32,6 +32,8 @@ This mode may take a long time in a large information base because it reads cata
 
 Large 1C configuration exports contain tens of thousands of files. The audit therefore uses `source-index.ps1` to build a reusable index in the `.audit-index` subdirectory of the selected configuration export.
 
+The indexer uses `rg.exe` (ripgrep) for fast source scanning. The distributable setup must keep `rg.exe` in the same directory as `source-index.ps1`. The bundled executable is used automatically, so Codex or a separate ripgrep installation is not required on the target computer.
+
 The current index format stores results separately for each `Catalog.Attribute` pair. For example, `Номенклатура.Артикул` is not mixed with an attribute named `Артикул` in another catalog.
 
 Matching rules:
@@ -56,11 +58,12 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 3. Select a catalog or enable the all-catalogs mode.
 4. Enable source analysis when source usage information is required.
 5. Select the root directory of the exported configuration. In this development workspace it is named `unf_test_config`.
-6. Click **Update index** if the index does not exist or the configuration export has changed.
-7. Accept the 1C security warning only when `source-index.ps1` comes from this trusted project. The processor starts local `powershell.exe` to run the indexer.
-8. Click **Run audit**.
-9. Select an attribute and click **Show locations** to view possible source usages.
-10. Use **Export to Excel** when a migration review table is required.
+6. Make sure `source-index.ps1` and `rg.exe` are stored together in the parent directory of the configuration export.
+7. Click **Update index** if the index does not exist or the configuration export has changed.
+8. Accept the 1C security warning only when `source-index.ps1` comes from this trusted project. The processor starts local `powershell.exe` to run the indexer.
+9. Click **Run audit**.
+10. Select an attribute and click **Show locations** to view possible source usages.
+11. Use **Export to Excel** when a migration review table is required.
 
 ## Result columns
 

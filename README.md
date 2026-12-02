@@ -72,6 +72,7 @@ Both scripts build the external processors from the XML and BSL files stored und
 - `build.ps1` — duplicate finder build script;
 - `build-audit.ps1` — attribute audit build script;
 - `source-index.ps1` — configuration source indexer used by the attribute audit;
+- `rg.exe` — bundled ripgrep executable used by the source indexer;
 - `README-audit.md` — detailed attribute audit documentation.
 
 Test information bases, `.dt` dumps, full configuration exports, generated source indexes, logs, and local build databases are intentionally excluded from the repository.
