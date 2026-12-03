@@ -28,11 +28,11 @@ Collects fill statistics for every catalog. When source analysis is enabled, the
 
 This mode may take a long time in a large information base because it reads catalog data for every attribute.
 
-### Custom attributes only
+### Additional attributes only
 
-Enable **Show only custom attributes** to keep catalog attributes that exist in the working configuration but do not exist in the vendor configuration. This mode requires a second file export of the unmodified vendor configuration with the same release version. Select its root directory in **Vendor configuration export** and update the source index.
+Enable **Show only additional attributes** to audit properties created through the standard 1C:UNF additional attributes subsystem. Definitions and catalog assignments are read from `ДополнительныеРеквизитыИСведения` and `НаборыДополнительныхРеквизитовИСведений`. Filled-value statistics are calculated from each catalog's `ДополнительныеРеквизиты` tabular section.
 
-This comparison detects attributes added directly to configuration metadata. It does not classify user-defined attributes created through the 1C additional attributes subsystem, because those are stored as information-base data rather than catalog metadata.
+This mode does not require a vendor configuration export. It is intentionally different from detecting attributes added directly to configuration metadata by a developer.
 
 ## Source index
 
@@ -65,11 +65,11 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 4. Enable source analysis when source usage information is required.
 5. Select the root directory of the exported configuration. In this development workspace it is named `unf_test_config`.
 6. Make sure `source-index.ps1` and `rg.exe` are stored together in the parent directory of the configuration export.
-7. To classify custom metadata attributes, export the unmodified vendor configuration of the same version, enable **Show only custom attributes**, and select the vendor export directory.
-8. Click **Update index** if the index does not exist or either configuration export has changed.
+7. Enable **Show only additional attributes** when the audit must use the properties registered in the standard 1C:UNF additional attributes subsystem.
+8. Click **Update index** if the source index does not exist or the configuration export has changed.
 9. Accept the 1C security warning only when `source-index.ps1` comes from this trusted project. The processor starts local `powershell.exe` to run the indexer.
 10. Click **Run audit**.
-11. Select an attribute and click **Show locations** to view possible source usages.
+11. Select an ordinary metadata attribute and click **Show locations** to view possible source usages.
 12. Use **Export to Excel** when a migration review table is required.
 
 ## Result columns
@@ -84,6 +84,7 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 ## Limitations
 
 - Static analysis cannot reliably resolve every dynamically constructed query or runtime type.
+- Additional attributes are accessed through a generic runtime mechanism. The ordinary `Catalog.Attribute` source index therefore does not assign generic subsystem code to each individual additional attribute.
 - Strict catalog filtering intentionally excludes ambiguous aliases to avoid assigning another object's field to the selected catalog.
 - A zero usage count is supporting evidence, not absolute proof that an attribute is never accessed at runtime.
 - Migration decisions should combine fill statistics, indexed source results, business-owner confirmation, and integration testing.

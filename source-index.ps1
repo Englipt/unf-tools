@@ -1,7 +1,6 @@
 ﻿param(
     [Parameter(Mandatory = $true)]
     [string]$SourceRoot,
-    [string]$VendorRoot = "",
     [switch]$Force
 )
 
@@ -26,12 +25,11 @@ $detailsRoot = Join-Path $indexRoot "details"
 $manifestFile = Join-Path $indexRoot "manifest.json"
 $summaryFile = Join-Path $indexRoot "summary.tsv"
 $statusFile = Join-Path $indexRoot "status.json"
-$customAttributesFile = Join-Path $indexRoot "custom-attributes.tsv"
 $patternFile = Join-Path $indexRoot "patterns.txt"
 $catalogPatternFile = Join-Path $indexRoot "catalog-patterns.txt"
 $patternChunksRoot = Join-Path $indexRoot "pattern-chunks"
 $cancelFile = Join-Path $indexRoot "cancel.flag"
-$indexVersion = 3
+$indexVersion = 2
 
 New-Item -ItemType Directory -Path $indexRoot -Force | Out-Null
 
@@ -65,9 +63,7 @@ function Find-Ripgrep {
 }
 
 function Get-SourceSignature {
-    param([string]$Root)
-
-    $files = Get-ChildItem -LiteralPath $Root -Recurse -File -ErrorAction Stop |
+    $files = Get-ChildItem -LiteralPath $SourceRoot -Recurse -File -ErrorAction Stop |
         Where-Object { $_.Extension -eq ".bsl" -or $_.Extension -eq ".xml" }
     $measure = $files | Measure-Object Length -Sum -Maximum
     $latestTicks = 0L
@@ -81,46 +77,16 @@ function Get-SourceSignature {
     }
 }
 
-$normalizedVendorRoot = ""
-$vendorCatalogRoot = ""
-$vendorConfigurationFile = ""
-
 try {
 	if (Test-Path -LiteralPath $cancelFile) { Remove-Item -LiteralPath $cancelFile -Force }
-    if (-not [string]::IsNullOrWhiteSpace($VendorRoot)) {
-        $vendorRootItem = Get-Item -LiteralPath $VendorRoot
-        if (-not $vendorRootItem.PSIsContainer) {
-            throw "Каталог типовой конфигурации не найден: $VendorRoot"
-        }
-        $normalizedVendorRoot = $vendorRootItem.FullName.TrimEnd('\')
-        if ($normalizedVendorRoot.Equals($SourceRoot, [StringComparison]::OrdinalIgnoreCase)) {
-            throw "Рабочая и типовая конфигурации должны находиться в разных каталогах."
-        }
-        $vendorCatalogRoot = Join-Path $normalizedVendorRoot "Catalogs"
-        $vendorConfigurationFile = Join-Path $normalizedVendorRoot "Configuration.xml"
-        if (-not (Test-Path -LiteralPath $vendorCatalogRoot) -or
-            -not (Test-Path -LiteralPath $vendorConfigurationFile)) {
-            throw "В выбранной папке не найдена выгрузка типовой конфигурации 1С: $normalizedVendorRoot"
-        }
-    }
     Write-Status "running" "Проверяется состояние исходников"
-    $signature = Get-SourceSignature -Root $SourceRoot
-    $vendorSignature = if ($normalizedVendorRoot) {
-        Get-SourceSignature -Root $normalizedVendorRoot
-    } else {
-        [ordered]@{ fileCount = 0; totalBytes = [int64]0; latestWriteTicks = [int64]0 }
-    }
+    $signature = Get-SourceSignature
     if (-not $Force -and (Test-Path -LiteralPath $manifestFile) -and (Test-Path -LiteralPath $summaryFile)) {
         $oldManifest = Get-Content -LiteralPath $manifestFile -Raw -Encoding UTF8 | ConvertFrom-Json
         if ($oldManifest.indexVersion -eq $indexVersion -and
             $oldManifest.fileCount -eq $signature.fileCount -and
             $oldManifest.totalBytes -eq $signature.totalBytes -and
-            $oldManifest.latestWriteTicks -eq $signature.latestWriteTicks -and
-            $oldManifest.vendorRoot -eq $normalizedVendorRoot -and
-            $oldManifest.vendorFileCount -eq $vendorSignature.fileCount -and
-            $oldManifest.vendorTotalBytes -eq $vendorSignature.totalBytes -and
-            $oldManifest.vendorLatestWriteTicks -eq $vendorSignature.latestWriteTicks -and
-            (-not $normalizedVendorRoot -or (Test-Path -LiteralPath $customAttributesFile))) {
+            $oldManifest.latestWriteTicks -eq $signature.latestWriteTicks) {
             Write-Status "completed" "Исходники не изменились, используется готовый индекс"
             Write-Output "Индекс актуален: $indexRoot"
             exit 0
@@ -150,33 +116,6 @@ try {
             }
         }
     }
-
-    $customAttributeLines = New-Object System.Collections.Generic.List[string]
-    $customAttributeLines.Add("Catalog`tAttribute")
-    if ($normalizedVendorRoot) {
-        Write-Status "running" "Сравниваются реквизиты с типовой конфигурацией"
-        $vendorCatalogAttributes = @{}
-        foreach ($vendorCatalogFile in Get-ChildItem -LiteralPath $vendorCatalogRoot -File -Filter "*.xml") {
-            $vendorCatalogName = [IO.Path]::GetFileNameWithoutExtension($vendorCatalogFile.Name)
-            $vendorAttributes = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
-            $vendorCatalogAttributes[$vendorCatalogName] = $vendorAttributes
-            $vendorCatalogText = [IO.File]::ReadAllText($vendorCatalogFile.FullName)
-            $vendorMatches = [regex]::Matches($vendorCatalogText, '(?s)<Attribute\s+uuid="[^"]+">\s*<Properties>\s*<Name>([^<]+)</Name>')
-            foreach ($vendorMatch in $vendorMatches) {
-                [void]$vendorAttributes.Add($vendorMatch.Groups[1].Value)
-            }
-        }
-
-        foreach ($catalogName in ($catalogAttributes.Keys | Sort-Object)) {
-            foreach ($attributeName in ($catalogAttributes[$catalogName] | Sort-Object)) {
-                if (-not $vendorCatalogAttributes.ContainsKey($catalogName) -or
-                    -not $vendorCatalogAttributes[$catalogName].Contains($attributeName)) {
-                    $customAttributeLines.Add($catalogName + "`t" + $attributeName)
-                }
-            }
-        }
-    }
-    [IO.File]::WriteAllLines($customAttributesFile, $customAttributeLines, $utf8NoBom)
 
     $patterns = New-Object System.Collections.Generic.List[string]
     foreach ($catalogName in $catalogAttributes.Keys) {
@@ -406,12 +345,6 @@ try {
 
     $configurationText = [IO.File]::ReadAllText($configurationFile)
     $versionMatch = [regex]::Match($configurationText, '<Version>([^<]+)</Version>')
-    $vendorVersion = ""
-    if ($normalizedVendorRoot) {
-        $vendorConfigurationText = [IO.File]::ReadAllText($vendorConfigurationFile)
-        $vendorVersionMatch = [regex]::Match($vendorConfigurationText, '<Version>([^<]+)</Version>')
-        if ($vendorVersionMatch.Success) { $vendorVersion = $vendorVersionMatch.Groups[1].Value }
-    }
     $manifest = [ordered]@{
         indexVersion = $indexVersion
         generatedAt = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
@@ -420,13 +353,7 @@ try {
         fileCount = $signature.fileCount
         totalBytes = $signature.totalBytes
         latestWriteTicks = $signature.latestWriteTicks
-        vendorRoot = $normalizedVendorRoot
-        vendorConfigurationVersion = $vendorVersion
-        vendorFileCount = $vendorSignature.fileCount
-        vendorTotalBytes = $vendorSignature.totalBytes
-        vendorLatestWriteTicks = $vendorSignature.latestWriteTicks
         attributeDefinitions = $attributeDefinitionCount
-        customAttributeDefinitions = [Math]::Max(0, $customAttributeLines.Count - 1)
         uniqueAttributeNames = $attributeNames.Count
         matchedLines = $processedMatches
     }

@@ -29,7 +29,7 @@ Ready-to-use file: `dist/ПоискДублейСправочников.epf`
 
 Calculates attribute fill rates and searches exported configuration sources for possible usage locations. Results are indexed by the `Catalog.Attribute` pair to prevent attributes with the same name in different catalogs from being mixed together.
 
-An optional vendor-baseline comparison can limit the results to catalog attributes added directly to the working configuration and absent from the unmodified vendor configuration of the same version.
+An optional mode audits only user-defined additional attributes registered in the standard 1C:UNF `ДополнительныеРеквизитыИСведения` characteristic plan. No vendor configuration export is required for this mode.
 
 Ready-to-use file: `dist/АудитРеквизитовСправочников.epf`
 
