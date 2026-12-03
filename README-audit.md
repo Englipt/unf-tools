@@ -28,6 +28,12 @@ Collects fill statistics for every catalog. When source analysis is enabled, the
 
 This mode may take a long time in a large information base because it reads catalog data for every attribute.
 
+### Custom attributes only
+
+Enable **Show only custom attributes** to keep catalog attributes that exist in the working configuration but do not exist in the vendor configuration. This mode requires a second file export of the unmodified vendor configuration with the same release version. Select its root directory in **Vendor configuration export** and update the source index.
+
+This comparison detects attributes added directly to configuration metadata. It does not classify user-defined attributes created through the 1C additional attributes subsystem, because those are stored as information-base data rather than catalog metadata.
+
 ## Source index
 
 Large 1C configuration exports contain tens of thousands of files. The audit therefore uses `source-index.ps1` to build a reusable index in the `.audit-index` subdirectory of the selected configuration export.
@@ -59,11 +65,12 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 4. Enable source analysis when source usage information is required.
 5. Select the root directory of the exported configuration. In this development workspace it is named `unf_test_config`.
 6. Make sure `source-index.ps1` and `rg.exe` are stored together in the parent directory of the configuration export.
-7. Click **Update index** if the index does not exist or the configuration export has changed.
-8. Accept the 1C security warning only when `source-index.ps1` comes from this trusted project. The processor starts local `powershell.exe` to run the indexer.
-9. Click **Run audit**.
-10. Select an attribute and click **Show locations** to view possible source usages.
-11. Use **Export to Excel** when a migration review table is required.
+7. To classify custom metadata attributes, export the unmodified vendor configuration of the same version, enable **Show only custom attributes**, and select the vendor export directory.
+8. Click **Update index** if the index does not exist or either configuration export has changed.
+9. Accept the 1C security warning only when `source-index.ps1` comes from this trusted project. The processor starts local `powershell.exe` to run the indexer.
+10. Click **Run audit**.
+11. Select an attribute and click **Show locations** to view possible source usages.
+12. Use **Export to Excel** when a migration review table is required.
 
 ## Result columns
 
