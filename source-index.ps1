@@ -1,6 +1,8 @@
 ﻿param(
     [Parameter(Mandatory = $true)]
     [string]$SourceRoot,
+    [string]$AdditionalAttributesFile = "",
+    [switch]$AdditionalOnly,
     [switch]$Force
 )
 
@@ -77,8 +79,154 @@ function Get-SourceSignature {
     }
 }
 
+function Build-AdditionalAttributeIndex {
+    if ([string]::IsNullOrWhiteSpace($AdditionalAttributesFile) -or
+        -not (Test-Path -LiteralPath $AdditionalAttributesFile -PathType Leaf)) {
+        throw "Не найден список дополнительных реквизитов: $AdditionalAttributesFile"
+    }
+
+    $rows = @(Import-Csv -LiteralPath $AdditionalAttributesFile -Delimiter "`t" -Encoding UTF8)
+    $additionalSummaryFile = Join-Path $indexRoot "additional-summary.tsv"
+    $additionalDetailsRoot = Join-Path $indexRoot "additional-details"
+    $additionalPatternFile = Join-Path $indexRoot "additional-patterns.txt"
+
+    if (Test-Path -LiteralPath $additionalDetailsRoot) {
+        $resolvedDetails = [IO.Path]::GetFullPath($additionalDetailsRoot)
+        $resolvedIndex = [IO.Path]::GetFullPath($indexRoot)
+        if (-not $resolvedDetails.StartsWith($resolvedIndex, [StringComparison]::OrdinalIgnoreCase) -or
+            -not $resolvedDetails.EndsWith(".audit-index\additional-details", [StringComparison]::OrdinalIgnoreCase)) {
+            throw "Отказ от очистки неожиданного каталога: $resolvedDetails"
+        }
+        Remove-Item -LiteralPath $resolvedDetails -Recurse -Force
+    }
+    New-Item -ItemType Directory -Path $additionalDetailsRoot -Force | Out-Null
+
+    $keysByName = @{}
+    $regexByName = @{}
+    $summary = @{}
+    $details = @{}
+    foreach ($row in $rows) {
+        $catalog = [string]$row.Catalog
+        $attribute = [string]$row.Attribute
+        $searchName = [string]$row.SearchName
+        if ([string]::IsNullOrWhiteSpace($catalog) -or [string]::IsNullOrWhiteSpace($attribute) -or
+            [string]::IsNullOrWhiteSpace($searchName)) { continue }
+        $key = $catalog + "`t" + $attribute
+        $summary[$key] = [ordered]@{
+            Code = 0; Queries = 0; Forms = 0; Reports = 0; Documents = 0; Exchanges = 0; Total = 0
+        }
+        $details[$key] = New-Object System.Collections.Generic.List[object]
+        if (-not $keysByName.ContainsKey($searchName)) {
+            $keysByName[$searchName] = New-Object System.Collections.Generic.List[string]
+            $regexByName[$searchName] = New-Object regex (
+                '(?<![\p{L}\p{N}_])' + [regex]::Escape($searchName) + '(?![\p{L}\p{N}_])'),
+                ([Text.RegularExpressions.RegexOptions]::IgnoreCase)
+        }
+        $keysByName[$searchName].Add($key)
+    }
+
+    $patterns = New-Object System.Collections.Generic.List[string]
+    foreach ($name in ($keysByName.Keys | Sort-Object)) {
+        $patterns.Add('(?<![\p{L}\p{N}_])' + [regex]::Escape($name) + '(?![\p{L}\p{N}_])')
+    }
+    [IO.File]::WriteAllLines($additionalPatternFile, $patterns, $utf8NoBom)
+
+    $rg = Find-Ripgrep
+    $lineRegex = New-Object regex '^(.*?):(\d+):(.*)$', ([Text.RegularExpressions.RegexOptions]::Compiled)
+    $processedMatches = 0
+    Write-Status "running" "Ищутся прямые упоминания дополнительных реквизитов"
+
+    if ($patterns.Count -gt 0) {
+        Push-Location $SourceRoot
+        try {
+            & $rg "--pcre2" "--no-heading" "--line-number" "--color" "never" "--encoding" "utf-8" `
+                "--file" $additionalPatternFile "--glob" "*.bsl" "--glob" "*.xml" "--" "." `
+                2> (Join-Path $indexRoot "additional-rg-errors.log") | ForEach-Object {
+                $parsed = $lineRegex.Match($_)
+                if (-not $parsed.Success) { return }
+                $relativePath = $parsed.Groups[1].Value.TrimStart('.', '\', '/')
+                $lineNumber = [int]$parsed.Groups[2].Value
+                $lineText = $parsed.Groups[3].Value
+                $normalizedPath = $relativePath.Replace('/', '\')
+                $lowerPath = $normalizedPath.ToLowerInvariant()
+                $upperLine = $lineText.ToUpperInvariant()
+
+                if ($lowerPath -match '(^|\\)(exchangeplans|webservices|httpservices|xdtopackages)\\') {
+                    $category = "Обмены"
+                } elseif ($lowerPath -match '(^|\\)reports\\' -or $lowerPath.Contains("datacompositionschema")) {
+                    $category = "Отчеты"
+                } elseif ($lowerPath -match '(^|\\)documents\\') {
+                    $category = "Документы"
+                } elseif ($lowerPath -match '(^|\\).*\\forms\\') {
+                    $category = "Формы"
+                } elseif ($upperLine -match 'ВЫБРАТЬ|ГДЕ|СОЕДИНЕНИЕ') {
+                    $category = "Запросы"
+                } else {
+                    $category = "Код"
+                }
+
+                $parts = $normalizedPath.Split('\')
+                $objectName = if ($parts.Count -ge 2) { $parts[0] + "." + $parts[1].Replace(".xml", "") } else { $normalizedPath }
+                foreach ($name in $keysByName.Keys) {
+                    if (-not $regexByName[$name].IsMatch($lineText)) { continue }
+                    foreach ($key in $keysByName[$name]) {
+                        $item = $summary[$key]
+                        switch ($category) {
+                            "Код"       { $item.Code++ }
+                            "Запросы"   { $item.Queries++ }
+                            "Формы"     { $item.Forms++ }
+                            "Отчеты"    { $item.Reports++ }
+                            "Документы" { $item.Documents++ }
+                            "Обмены"    { $item.Exchanges++ }
+                        }
+                        $item.Total++
+                        if ($details[$key].Count -lt 300) {
+                            $details[$key].Add([pscustomobject]@{
+                                Category = $category; Object = $objectName; File = $normalizedPath;
+                                Line = $lineNumber; Fragment = ($lineText -replace "`t", " " -replace "`r|`n", " ").Trim()
+                            })
+                        }
+                    }
+                }
+                $processedMatches++
+            }
+            $rgExitCode = $LASTEXITCODE
+            if ($rgExitCode -ne 0 -and $rgExitCode -ne 1) { throw "rg завершился с кодом $rgExitCode" }
+        } finally {
+            Pop-Location
+        }
+    }
+
+    $summaryLines = New-Object System.Collections.Generic.List[string]
+    $summaryLines.Add("Catalog`tAttribute`tCode`tQueries`tForms`tReports`tDocuments`tExchanges`tTotal")
+    foreach ($key in ($summary.Keys | Sort-Object)) {
+        $keyParts = $key.Split("`t")
+        $catalog = $keyParts[0]
+        $attribute = $keyParts[1]
+        $item = $summary[$key]
+        $summaryLines.Add(($catalog, $attribute, $item.Code, $item.Queries, $item.Forms, $item.Reports,
+            $item.Documents, $item.Exchanges, $item.Total) -join "`t")
+
+        $catalogDetailsRoot = Join-Path $additionalDetailsRoot $catalog
+        New-Item -ItemType Directory -Path $catalogDetailsRoot -Force | Out-Null
+        $detailFile = Join-Path $catalogDetailsRoot ($attribute + ".tsv")
+        $detailLines = New-Object System.Collections.Generic.List[string]
+        $detailLines.Add("Category`tObject`tFile`tLine`tFragment")
+        foreach ($detail in $details[$key]) {
+            $detailLines.Add(($detail.Category, $detail.Object, $detail.File, $detail.Line, $detail.Fragment) -join "`t")
+        }
+        [IO.File]::WriteAllLines($detailFile, $detailLines, $utf8NoBom)
+    }
+    [IO.File]::WriteAllLines($additionalSummaryFile, $summaryLines, $utf8NoBom)
+    Write-Status "completed" "Прямые упоминания дополнительных реквизитов найдены" $processedMatches
+}
+
 try {
 	if (Test-Path -LiteralPath $cancelFile) { Remove-Item -LiteralPath $cancelFile -Force }
+    if ($AdditionalOnly) {
+        Build-AdditionalAttributeIndex
+        exit 0
+    }
     Write-Status "running" "Проверяется состояние исходников"
     $signature = Get-SourceSignature
     if (-not $Force -and (Test-Path -LiteralPath $manifestFile) -and (Test-Path -LiteralPath $summaryFile)) {

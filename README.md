@@ -29,7 +29,7 @@ Ready-to-use file: `dist/ПоискДублейСправочников.epf`
 
 Calculates attribute fill rates and searches exported configuration sources for possible usage locations. Results are indexed by the `Catalog.Attribute` pair to prevent attributes with the same name in different catalogs from being mixed together.
 
-An optional mode audits only user-defined additional attributes registered in the standard 1C:UNF `ДополнительныеРеквизитыИСведения` characteristic plan. No vendor configuration export is required for this mode.
+An optional mode audits only user-defined additional attributes registered in the standard 1C:UNF `ДополнительныеРеквизитыИСведения` characteristic plan. No vendor configuration export is required. When source analysis is enabled, the processor also reports explicit mentions of each property's internal name in the current configuration export.
 
 Ready-to-use file: `dist/АудитРеквизитовСправочников.epf`
 

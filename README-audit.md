@@ -30,7 +30,7 @@ This mode may take a long time in a large information base because it reads cata
 
 ### Additional attributes only
 
-Enable **Show only additional attributes** to audit properties created through the standard 1C:UNF additional attributes subsystem. Definitions and catalog assignments are read from `ДополнительныеРеквизитыИСведения` and `НаборыДополнительныхРеквизитовИСведений`. Filled-value statistics are calculated from each catalog's `ДополнительныеРеквизиты` tabular section.
+Enable **Show only additional attributes** to audit properties created through the standard 1C:UNF additional attributes subsystem. Definitions and catalog assignments are read from `ДополнительныеРеквизитыИСведения` and `НаборыДополнительныхРеквизитовИСведений`. Filled-value statistics are calculated from each catalog's `ДополнительныеРеквизиты` tabular section. If source analysis is enabled, the processor performs a focused scan for explicit mentions of each property's internal name.
 
 This mode does not require a vendor configuration export. It is intentionally different from detecting attributes added directly to configuration metadata by a developer.
 
@@ -66,7 +66,7 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 5. Select the root directory of the exported configuration. In this development workspace it is named `unf_test_config`.
 6. Make sure `source-index.ps1` and `rg.exe` are stored together in the parent directory of the configuration export.
 7. Enable **Show only additional attributes** when the audit must use the properties registered in the standard 1C:UNF additional attributes subsystem.
-8. Click **Update index** if the source index does not exist or the configuration export has changed.
+8. Click **Update index** if the ordinary metadata-attribute source index does not exist or the configuration export has changed. Additional-attribute direct mentions are scanned automatically when their audit runs.
 9. Accept the 1C security warning only when `source-index.ps1` comes from this trusted project. The processor starts local `powershell.exe` to run the indexer.
 10. Click **Run audit**.
 11. Select an ordinary metadata attribute and click **Show locations** to view possible source usages.
@@ -84,7 +84,8 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 ## Limitations
 
 - Static analysis cannot reliably resolve every dynamically constructed query or runtime type.
-- Additional attributes are accessed through a generic runtime mechanism. The ordinary `Catalog.Attribute` source index therefore does not assign generic subsystem code to each individual additional attribute.
+- For additional attributes, source counts represent exact, identifier-bounded mentions of the property's internal name. They are useful evidence, but can include unrelated identifiers with the same name.
+- Additional attributes are often accessed through a generic runtime mechanism. Such generic subsystem code cannot be assigned to an individual property and therefore is not included in that property's source counts.
 - Strict catalog filtering intentionally excludes ambiguous aliases to avoid assigning another object's field to the selected catalog.
 - A zero usage count is supporting evidence, not absolute proof that an attribute is never accessed at runtime.
 - Migration decisions should combine fill statistics, indexed source results, business-owner confirmation, and integration testing.
