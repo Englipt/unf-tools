@@ -22,6 +22,8 @@
 						<Button name="ФормаВыполнитьАудит" id="11"><Type>UsualButton</Type><DefaultButton>true</DefaultButton><CommandName>Form.Command.ВыполнитьАудит</CommandName><ExtendedTooltip name="ФормаВыполнитьАудитРасширеннаяПодсказка" id="12"/></Button>
 						<Button name="ФормаПоказатьМеста" id="13"><Type>UsualButton</Type><CommandName>Form.Command.ПоказатьМеста</CommandName><ExtendedTooltip name="ФормаПоказатьМестаРасширеннаяПодсказка" id="14"/></Button>
 						<Button name="ФормаЭкспортВExcel" id="15"><Type>UsualButton</Type><CommandName>Form.Command.ЭкспортВExcel</CommandName><ExtendedTooltip name="ФормаЭкспортВExcelРасширеннаяПодсказка" id="16"/></Button>
+						<Button name="ФормаСортироватьПроцентПоВозрастанию" id="112"><Type>UsualButton</Type><CommandName>Form.Command.СортироватьПроцентПоВозрастанию</CommandName><ExtendedTooltip name="ФормаСортироватьПроцентПоВозрастаниюРасширеннаяПодсказка" id="113"/></Button>
+						<Button name="ФормаСортироватьПроцентПоУбыванию" id="114"><Type>UsualButton</Type><CommandName>Form.Command.СортироватьПроцентПоУбыванию</CommandName><ExtendedTooltip name="ФормаСортироватьПроцентПоУбываниюРасширеннаяПодсказка" id="115"/></Button>
 					</ChildItems>
 				</UsualGroup>
 				<UsualGroup name="НастройкиИсходников" id="17">
@@ -126,5 +128,7 @@
 		<Command name="ОбновитьИндекс" id="5"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Обновить индекс</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Проверить изменения и при необходимости обновить индекс исходников</v8:content></v8:item></ToolTip><Action>ОбновитьИндекс</Action></Command>
 		<Command name="ПерестроитьИндекс" id="6"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Перестроить полностью</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Заново проиндексировать всю выгрузку конфигурации</v8:content></v8:item></ToolTip><Action>ПерестроитьИндекс</Action></Command>
 		<Command name="ОтменитьИндексирование" id="7"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Отменить</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Запросить остановку текущего индексирования</v8:content></v8:item></ToolTip><Action>ОтменитьИндексирование</Action></Command>
+		<Command name="СортироватьПроцентПоВозрастанию" id="8"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заполнено % ↑</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сортировать по проценту заполненности по возрастанию</v8:content></v8:item></ToolTip><Action>СортироватьПроцентПоВозрастанию</Action></Command>
+		<Command name="СортироватьПроцентПоУбыванию" id="9"><Title><v8:item><v8:lang>ru</v8:lang><v8:content>Заполнено % ↓</v8:content></v8:item></Title><ToolTip><v8:item><v8:lang>ru</v8:lang><v8:content>Сортировать по проценту заполненности по убыванию</v8:content></v8:item></ToolTip><Action>СортироватьПроцентПоУбыванию</Action></Command>
 	</Commands>
 </Form>

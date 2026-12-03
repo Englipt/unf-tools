@@ -81,6 +81,8 @@ For the tested 1C:UNF 3.0.6.210 configuration, the export contains 52,514 BSL/XM
 - **Usage locations** — total categorized source matches;
 - **Recommendation** — preliminary migration guidance based on data and source usage.
 
+Use **Filled % ↑** or **Filled % ↓** to sort the result table by fill percentage. Attribute name is used as a stable secondary sort key.
+
 ## Limitations
 
 - Static analysis cannot reliably resolve every dynamically constructed query or runtime type.
